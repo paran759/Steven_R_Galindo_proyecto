@@ -1,1 +1,53 @@
-<p>prestamos works!</p>
+<div>
+    <h1>PRESTAMO DE IMPLEMENTOS DEPORTIVOS</h1>
+    <h3>Consulta los Implementos</h3>
+
+    <div class="formulario">
+        <label for="">Nombre del Aprendiz</label>
+        <input type="text" required [(ngModel)]="responsable"><br>
+        <label for="">Implemento</label>
+        <select name="" id="" [(ngModel)]="implemento">
+            <option value="futbol">1. Balon de futbol</option>
+            <option value="baloncesto">2. Balon de baloncesto</option>
+            <option value="raquetaT">3. Raqueta de tenis</option>
+            <option value="cuerda">4. Cuerda de salto</option>
+        </select><br>
+        <label for="">Cantidad solicitada</label>
+        <input type="number" name="" id="" [(ngModel)]="cantidadS"><br>
+        
+        <button (click)="solicitarImplemento()">Registrar Prestamos</button>
+
+        @if(mensaje !== ""){
+            <h5>{{mensaje}}</h5>
+        }
+
+        <h4>Total de Registros: {{totalRegistros}}</h4>
+        <h4>Pendientes por devolver: {{pendientesDevolucion}}</h4>
+        <h4>Devoluciones: {{contarDevolucion}}</h4>
+
+        <p>{{mensajeError}}</p>
+        <h3>Prestamos Registrados</h3>
+
+        @for (prest of prestado; track prest.id_prestamo) {
+            <h3>{{prest.nombreResponsable}}</h3>
+            <p>Implemento: {{prest.implemento}}</p>
+            <p>Cantidad: {{prest.cantidad}}</p>
+            <p>Estado: {{prest.estado}}</p>
+
+            @if (prest.estado === "prestado") {
+                <p>Pendiente para devolucion</p>
+            }@else {
+                <p>Devuelto</p>
+            }
+
+        @if (prest.estado === "Pendiente") {
+            <p>Pendiente para devolucion</p>
+            <button (click)="devolverImplementos(prest.id_prestamo)">Registrar devolución</button>
+        } @else {
+            <p>Devuelto</p>
+        }        
+        }
+        @empty {<p>No hay Prestamos</p>}
+        
+    </div>
+</div>
